@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rajvi Ranjit Patil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red-tint: rgba(220, 80, 80, 0.14);
+      --yellow-tint: rgba(220, 200, 80, 0.14);
+      --persian-blue-tint: rgba(50, 100, 180, 0.14);
+      --orange-tint: rgba(230, 140, 60, 0.14);
+      --pink-tint: rgba(220, 120, 160, 0.14);
+      --glass: rgba(255, 255, 255, 0.35);
+      --glass-border: rgba(255, 255, 255, 0.5);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Outfit', sans-serif;
+      background: #f5f5f5;
+      background-image: 
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(200, 220, 255, 0.25), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 50%, rgba(255, 230, 220, 0.15), transparent),
+        radial-gradient(ellipse 50% 30% at 0% 80%, rgba(220, 240, 255, 0.2), transparent);
+      color: #2a2a2a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3rem 1.5rem 4rem;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .header {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin-bottom: 3.5rem;
+      max-width: 560px;
+    }
+
+    .name {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.75rem;
+      color: #1a1a1a;
+    }
+
+    .description {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    .resume-link {
+      display: block;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #0d9488;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .resume-link:hover {
+      color: #0f766e;
+      text-decoration: underline;
+    }
+
+    .cubes {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      perspective: 800px;
+    }
+
+    .cube {
+      display: block;
+      width: 280px;
+      height: 280px;
+      position: relative;
+      text-decoration: none;
+      color: inherit;
+      border-radius: 0;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 
+        0 4px 24px rgba(0, 0, 0, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .cube::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 0;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .cube:hover {
+      transform: scale(1.04) translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .cube-inner {
+      position: absolute;
+      inset: 0;
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      transition: opacity 0.3s ease, background 0.3s ease;
+    }
+
+    .cube-label {
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      opacity: 0.95;
+      color: #2a2a2a;
+    }
+
+    .cube-info {
+      position: absolute;
+      inset: 0;
+      border-radius: 0;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 1.05rem;
+      line-height: 1.5;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: inherit;
+      color: #2a2a2a;
+    }
+
+    .cube:hover .cube-inner {
+      opacity: 0.15;
+    }
+
+    .cube:hover .cube-info {
+      opacity: 1;
+    }
+
+    .cube-red {
+      background: rgba(220, 80, 80, 0.14);
+    }
+    .cube-yellow {
+      background: rgba(220, 200, 80, 0.14);
+    }
+    .cube-blue {
+      background: rgba(50, 100, 180, 0.14);
+    }
+    .cube-orange {
+      background: rgba(230, 140, 60, 0.14);
+    }
+    .cube-pink {
+      background: rgba(220, 120, 160, 0.14);
+    }
+
+      </style>
+</head>
+<body>
+  <header class="header">
+    <h1 class="name">Rajvi Ranjit Patil</h1>
+    <p class="description">
+      Architect I Design Technologist I Real Estate Developer
+    </p>
+    <a href="resume/rajvi_resume.pdf" target="_blank" rel="noopener noreferrer" class="resume-link">Resume</a>
+  </header>
+
+  <div class="cubes">
+    <a href="https://docs.google.com/presentation/d/e/2PACX-1vQY7QLqvHeviHfIMWkYORYWQXKZETBNYCOrIJvXizjBtX9MyYn1aLB-dMUaE5zl8sGh8mH-aQlxKVb1/pub?start=false&loop=false&delayms=10000" target="_blank" rel="noopener noreferrer" class="cube cube-red">
+      <div class="cube-inner">
+        <span class="cube-label">building_retrofit</span>
+      </div>
+      <div class="cube-info">
+        A performance-driven strategy for upgrading existing buildings to reduce energy demand (Team of 4).
+      </div>
+    </a>
+
+    <a href="energy_tool/facade_solar_energy.pdf" target="_blank" rel="noopener noreferrer" class="cube cube-yellow">
+      <div class="cube-inner">
+        <span class="cube-label">energy_tool</span>
+      </div>
+      <div class="cube-info">
+        A façade-focused energy assessment platform that evaluates vertical solar potential.
+      </div>
+    </a>
+
+    <a href="https://docs.google.com/presentation/d/e/2PACX-1vRShwk6Y4vFVXOVVgAgir3qTyBh3-3htpa77OAZUCR_38Zl8z2qFOnzqr16xDTzeiGmpj5L3BEXevTU/pub?start=false&loop=false&delayms=10000" target="_blank" rel="noopener noreferrer" class="cube cube-blue">
+      <div class="cube-inner">
+        <span class="cube-label">influx</span>
+      </div>
+      <div class="cube-info">
+        A design and prototyping experiment to explore movement in static systems. (Team of 2)
+      </div>
+    </a>
+
+    <a href="https://docs.google.com/presentation/d/e/2PACX-1vRaHRqjOOyk5R4IurD93VlRuqScmMujHDsGi-JODXF_n6_GUWlBImmB98WzfcWICmktpv2CxFoh4B-S/pub?start=false&loop=false&delayms=10000" target="_blank" rel="noopener noreferrer" class="cube cube-pink">
+      <div class="cube-inner">
+        <span class="cube-label">modulon</span>
+      </div>
+      <div class="cube-info">
+        A modular, programmable surface system that transforms building skins into distributed energy-generating infrastructure.
+      </div>
+    </a>
+  </div>
+</body>
+</html>
